@@ -1,4 +1,4 @@
-import { generateReasoning } from '../llm.js';
+import { generateReasoning, GenerateReasoningOptions } from '../llm.js';
 import { Call, Direction, generateCallId, validateCall } from './schema.js';
 import { VERIFIED_FEEDS, VerifiedTicker } from '../clients/chainlink.js';
 import { fetchTokenData } from '../clients/dexscreener.js';
@@ -9,10 +9,11 @@ export interface GeneratorInput {
   ticker: VerifiedTicker;
   signer: Signer;
   issuedAt?: Date;
+  strict?: boolean;
 }
 
 export async function generateCall(input: GeneratorInput): Promise<Call> {
-  const { ticker, signer, issuedAt = new Date() } = input;
+  const { ticker, signer, issuedAt = new Date(), strict = false } = input;
   const feedInfo = VERIFIED_FEEDS[ticker];
   
   const [navData, dexData] = await Promise.all([
@@ -24,7 +25,8 @@ export async function generateCall(input: GeneratorInput): Promise<Call> {
     ticker,
     navData.answer,
     dexData.priceUsd,
-    dexData.volume24h
+    dexData.volume24h,
+    { strict }
   );
   
   const call: Call = {
@@ -58,17 +60,24 @@ export async function generateCall(input: GeneratorInput): Promise<Call> {
   return call;
 }
 
-export async function generateDailyCalls(signer: Signer, issuedAt?: Date): Promise<Call[]> {
-  const tickers: VerifiedTicker[] = ['AAPLc', 'NVDAc', 'METAc', 'GOOGLc'];
+export async function generateDailyCalls(signer: Signer, issuedAt?: Date, strict?: boolean, tickers?: VerifiedTicker[]): Promise<Call[]> {
+  const universe: VerifiedTicker[] = tickers ?? ['AAPLc', 'NVDAc', 'METAc', 'GOOGLc'];
   const calls: Call[] = [];
+  const errors: Array<{ ticker: VerifiedTicker; error: Error }> = [];
   
-  for (const ticker of tickers) {
+  for (const ticker of universe) {
     try {
-      const call = await generateCall({ ticker, signer, issuedAt });
+      const call = await generateCall({ ticker, signer, issuedAt, strict });
       calls.push(call);
     } catch (error) {
-      console.error(`Failed to generate call for ${ticker}:`, error);
+      const err = error instanceof Error ? error : new Error(String(error));
+      console.error(`Failed to generate call for ${ticker}:`, err);
+      errors.push({ ticker, error: err });
     }
+  }
+  
+  if (strict && calls.length === 0 && errors.length > 0) {
+    throw new Error(`All tickers failed in strict mode: ${errors.map(e => `${e.ticker}: ${e.error.message}`).join('; ')}`);
   }
   
   return calls;

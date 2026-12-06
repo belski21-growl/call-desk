@@ -10,9 +10,11 @@ export interface NavData {
 
 const RPC_URL = process.env.RPC_URL || 'https://mainnet.base.org';
 
+// viem http transport supports a `timeout` option (ms). Default is 10_000.
+// We set 30_000 (30s) to match the fetch timeout policy used elsewhere.
 const client = createPublicClient({
   chain: base,
-  transport: http(RPC_URL)
+  transport: http(RPC_URL, { timeout: 30000 })
 });
 
 const AGGREGATOR_ABI = parseAbi([

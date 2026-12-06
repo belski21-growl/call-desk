@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { generateCall } from '../generator.js';
+import { generateCall, generateDailyCalls } from '../generator.js';
 import { Signer } from '../signer.js';
 import { VERIFIED_FEEDS, VerifiedTicker } from '../../clients/chainlink.js';
 import { Call } from '../schema.js';
@@ -20,7 +20,6 @@ vi.mock('../../clients/chainlink.js', async () => {
       answer: 346.13,
       updatedAt: Math.floor(Date.now() / 1000),
       roundId: 123n,
-      // AAPLc Chainlink NAV feed (verified address; factory cannot reference imports)
       feedAddress: '0x787f13dEa48Db0897CbCDD985de77809D837F988'
     }),
     VERIFIED_FEEDS: actual.VERIFIED_FEEDS
@@ -103,5 +102,75 @@ describe('generator', () => {
       expect(call.tokenAddress).toBe(VERIFIED_FEEDS[ticker].tokenAddress);
       expect(call.feedAddress).toBe(VERIFIED_FEEDS[ticker].feedAddress);
     }
+  });
+  
+  it('forwards strict option to generateReasoning', async () => {
+    const { generateReasoning } = await import('../../llm.js');
+    const mockGenerateReasoning = vi.mocked(generateReasoning);
+    mockGenerateReasoning.mockClear();
+    
+    await generateCall({ ticker: 'AAPLc', signer, strict: true });
+    
+    expect(mockGenerateReasoning).toHaveBeenCalledWith(
+      'AAPLc',
+      346.13,
+      null,
+      0,
+      { strict: true }
+    );
+  });
+  
+  it('generateDailyCalls forwards strict option', async () => {
+    const { generateReasoning } = await import('../../llm.js');
+    const mockGenerateReasoning = vi.mocked(generateReasoning);
+    mockGenerateReasoning.mockClear();
+    mockGenerateReasoning.mockResolvedValue({
+      reasoning: 'STUB', direction: 'UP', confidence: 0.5
+    });
+    
+    await generateDailyCalls(signer, new Date(), true);
+    
+    // Check that at least one call was made with strict: true
+    const callsWithStrictTrue = mockGenerateReasoning.mock.calls.filter(
+      call => call[4] && call[4].strict === true
+    );
+    expect(callsWithStrictTrue.length).toBeGreaterThan(0);
+  });
+  
+  it('generateDailyCalls throws in strict mode when all tickers fail', async () => {
+    const { generateReasoning } = await import('../../llm.js');
+    const mockGenerateReasoning = vi.mocked(generateReasoning);
+    mockGenerateReasoning.mockRejectedValue(new Error('LLM failed'));
+    
+    await expect(generateDailyCalls(signer, new Date(), true))
+      .rejects.toThrow('All tickers failed in strict mode');
+  });
+  
+  it('generateDailyCalls only generates for the tickers passed in', async () => {
+    const { generateReasoning } = await import('../../llm.js');
+    const mockGenerateReasoning = vi.mocked(generateReasoning);
+    mockGenerateReasoning.mockClear();
+    mockGenerateReasoning.mockResolvedValue({
+      reasoning: 'OK', direction: 'UP', confidence: 0.5
+    });
+
+    const calls = await generateDailyCalls(signer, new Date(), false, ['AAPLc', 'METAc']);
+
+    expect(calls).toHaveLength(2);
+    expect(calls.map(c => c.ticker).sort()).toEqual(['AAPLc', 'METAc']);
+  });
+
+  it('generateDailyCalls returns successful calls in non-strict mode even if some fail', async () => {
+    const { generateReasoning } = await import('../../llm.js');
+    const mockGenerateReasoning = vi.mocked(generateReasoning);
+    mockGenerateReasoning
+      .mockRejectedValueOnce(new Error('LLM failed'))
+      .mockResolvedValue({
+        reasoning: 'OK', direction: 'UP', confidence: 0.5
+      });
+    
+    const calls = await generateDailyCalls(signer, new Date(), false);
+    
+    expect(calls.length).toBeGreaterThanOrEqual(1);
   });
 });

@@ -5,46 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>METAc - Base Stocks Call Desk</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
-    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px; border-radius: 4px; margin-bottom: 20px; }
-    .back-link { display: inline-block; margin-bottom: 20px; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
-    th { background: #f8f9fa; }
-    .status { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #1a1a1a; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    .subtitle { color: #666; margin-bottom: 24px; }
+    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+    .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+    .meta { background: #f8f9fa; border: 1px solid #eee; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px; }
+    .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .meta-item { flex: 1; min-width: 200px; }
+    .meta-label { font-weight: 600; color: #333; margin-bottom: 4px; }
+    .meta-value { font-family: monospace; font-size: 13px; color: #444; word-break: break-all; }
+    .record { font-size: 14px; color: #666; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 14px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+    th { background: #f8f9fa; font-weight: 600; color: #333; white-space: nowrap; }
+    tr:hover td { background: #fafafa; }
+    .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
     .status-CORRECT { background: #d1e7dd; color: #157347; }
     .status-INCORRECT { background: #f8d7da; color: #b02a37; }
     .status-PUSH { background: #fff3cd; color: #664d03; }
     .status-OPEN { background: #cff4fc; color: #087990; }
     .status-VOID { background: #e2e3e5; color: #41464b; }
-    .example-badge { background: #6c757d; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
-    .evidence { font-size: 13px; color: #666; }
-    .reasoning { font-style: italic; color: #444; }
+    .example-badge { background: #6c757d; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 6px; vertical-align: middle; }
+    .evidence { font-size: 13px; color: #555; line-height: 1.5; }
+    .evidence a { font-weight: 500; }
+    .reasoning { font-style: italic; color: #333; background: #fafafa; border-left: 3px solid #0d6efd; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.5; }
+    .reasoning-label { font-weight: 600; color: #333; margin-bottom: 6px; display: block; font-style: normal; font-size: 13px; }
+    .confidence-bar { display: inline-block; width: 80px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-left: 8px; }
+    .confidence-fill { height: 100%; background: #0d6efd; }
+    .empty-state { color: #666; font-style: italic; padding: 16px 0; }
+    .section-divider { margin: 32px 0; border-top: 1px solid #eee; }
   </style>
 </head>
 <body>
   <div class="disclaimer"><strong>Research only, not trading advice.</strong> This feed publishes directional calls (UP/DOWN, 24h horizon) for Coinbase tokenized stocks on Base chain, scored against Chainlink NAV feeds.</div>
   
-  <a class="back-link" href="../index.html">&larr; Back to Dashboard</a>
+  <a class="back-link" href="../index.html">Back to Dashboard</a>
   
   <h1>METAc</h1>
   
-  <div style="margin-bottom: 20px;">
-    <strong>Token:</strong> 0xb2000000000000000000008bC8786B856E61707C<br>
-    <strong>Chainlink Feed:</strong> 0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D<br>
-    <strong>Record:</strong> 0W / 0L / 0P (0 total)
+  <div class="meta">
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Token Address</div>
+        <div class="meta-value">0xb2000000000000000000008bC8786B856E61707C</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Chainlink Feed</div>
+        <div class="meta-value">0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D</div>
+      </div>
+    </div>
+    <div class="record">Record: 0W / 0L / 0P (0 total)</div>
   </div>
   
+  <h2>Open Calls</h2>
   <table>
     <thead>
-      <tr><th>ID</th><th>Issued</th><th>Direction</th><th>NAV at Issue</th><th>Confidence</th><th>Status</th><th>Resolution NAV</th><th>Evidence</th></tr>
+      <tr><th>ID</th><th>Issued</th><th>Direction</th><th>NAV at Issue</th><th>Confidence</th><th>Status</th><th>Resolution NAV</th><th>Evidence / Reasoning</th></tr>
     </thead>
     <tbody>
+      
+        <tr>
+          <td>METAc-20261206</td>
+          <td>12/6/2026, 7:29:00 AM</td>
+          <td>DOWN</td>
+          <td>617.81</td>
+          <td>55%<span class="confidence-bar"><span class="confidence-fill" style="width: 55%"></span></span></td>
+          <td><span class="status status-OPEN">OPEN</span></td>
+          <td>-</td>
+          <td>
+            <div class="reasoning"><span class="reasoning-label">Reasoning:</span> DEX price of 619.19 sits slightly above the Chainlink NAV of 617.80980313, a premium of roughly 0.2%, which historically leans toward mild mean-reversion back toward intrinsic value. With 24h DEX volume of 7970504.62 providing adequate liquidity but no strong momentum signal, the modest premium favors a slight downward drift.</div>
+            No resolution data
+          </td>
+        </tr>
       
     </tbody>
   </table>
   
-  <hr>
-  <p><small>Built at 2026-12-06T06:18:20.158Z. Research only, not trading advice.</small></p>
+  <div class="section-divider"></div>
+  
+  <h2>Resolved Calls</h2>
+  <p class="empty-state">No resolved calls for this stock.</p>
+  
+  <hr style="margin-top: 40px;">
+  <p style="font-size: 13px; color: #666;">Built at 2026-12-06T07:30:09.672Z. Research only, not trading advice.</p>
 </body>
 </html>

@@ -39,15 +39,27 @@ export interface TokenData {
   liquidityUsd: number;
 }
 
+async function fetchJsonWithRetry<T>(url: string): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (!response.ok) {
+        throw new Error(`DexScreener API error: ${response.status} ${response.statusText} for ${url}`);
+      }
+      return response.json() as Promise<T>;
+    } catch (e) {
+      if (e instanceof Error && e.message.startsWith('DexScreener API error:')) throw e;
+      lastError = e;
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
+  }
+  throw lastError;
+}
+
 export async function fetchTokenData(tokenAddress: string): Promise<TokenData> {
   const url = `https://api.dexscreener.com/tokens/v1/base/${tokenAddress.toLowerCase()}`;
-  const response = await fetch(url);
-  
-  if (!response.ok) {
-    throw new Error(`DexScreener API error: ${response.status} ${response.statusText} for ${url}`);
-  }
-  
-  const pairs = await response.json() as DexPair[];
+  const pairs = await fetchJsonWithRetry<DexPair[]>(url);
   
   if (!pairs || pairs.length === 0) {
     return {

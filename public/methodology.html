@@ -5,22 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Methodology - Base Stocks Call Desk</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.7; }
-    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px; border-radius: 4px; margin-bottom: 20px; }
-    .back-link { display: inline-block; margin-bottom: 20px; }
-    h1, h2, h3 { color: #1a1a1a; }
-    code { background: #f8f9fa; padding: 2px 6px; border-radius: 3px; }
-    pre { background: #f8f9fa; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.7; color: #1a1a1a; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    h2 { font-size: 20px; margin-top: 36px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    .subtitle { color: #666; margin-bottom: 28px; }
+    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px 16px; border-radius: 6px; margin-bottom: 28px; font-size: 14px; }
+    .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; }
     ul { padding-left: 20px; }
     li { margin-bottom: 8px; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .card { background: #f8f9fa; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .card h3 { margin-top: 0; margin-bottom: 12px; font-size: 16px; }
+    .feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+    .feed-label { font-weight: 600; color: #333; }
+    .feed-value { font-family: monospace; font-size: 13px; color: #444; }
   </style>
 </head>
 <body>
   <div class="disclaimer"><strong>Research only, not trading advice.</strong> This feed publishes directional calls (UP/DOWN, 24h horizon) for Coinbase tokenized stocks on Base chain, scored against Chainlink NAV feeds.</div>
   
-  <a class="back-link" href="index.html">&larr; Back to Dashboard</a>
+  <a class="back-link" href="index.html">Back to Dashboard</a>
   
   <h1>Methodology</h1>
+  <p class="subtitle">How calls are generated, resolved, and scored.</p>
   
   <h2>Overview</h2>
   <p>The Call Desk publishes directional price calls for Coinbase tokenized stocks on Base chain (chain ID 8453). Each call predicts whether the Chainlink NAV (Net Asset Value) feed will be higher (UP) or lower (DOWN) after a 24-hour horizon.</p>
@@ -34,12 +41,12 @@
   
   <h2>Verified Tokens and Feeds</h2>
   <p>Only 14 tokens have Chainlink NAV feeds. Four are verified fixtures:</p>
-  <ul>
-    <li>AAPLc: token 0xb200000000000000000000C2e324d24d7eEcd1fb, feed 0x787f13dEa48Db0897CbCDD985de77809D837F988</li>
-    <li>NVDAc: token 0xb20000000000000000000078ee7ce2fE4908108C, feed 0x04689a41629776563E6822F76f2e57D148d28513</li>
-    <li>METAc: token 0xb2000000000000000000008bC8786B856E61707C, feed 0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D</li>
-    <li>GOOGLc: token 0xb2000000000000000000002D0BA3164cc74f58B7, feed 0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2</li>
-  </ul>
+  <div class="card">
+    <div class="feed-row"><span class="feed-label">AAPLc</span><span class="feed-value">token 0xb200000000000000000000C2e324d24d7eEcd1fb, feed 0x787f13dEa48Db0897CbCDD985de77809D837F988</span></div>
+    <div class="feed-row"><span class="feed-label">NVDAc</span><span class="feed-value">token 0xb20000000000000000000078ee7ce2fE4908108C, feed 0x04689a41629776563E6822F76f2e57D148d28513</span></div>
+    <div class="feed-row"><span class="feed-label">METAc</span><span class="feed-value">token 0xb2000000000000000000008bC8786B856E61707C, feed 0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D</span></div>
+    <div class="feed-row"><span class="feed-label">GOOGLc</span><span class="feed-value">token 0xb2000000000000000000002D0BA3164cc74f58B7, feed 0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2</span></div>
+  </div>
   
   <h2>Call Generation</h2>
   <ul>
@@ -77,7 +84,7 @@
     <li>Example calls marked EXAMPLE are clearly labeled and not real.</li>
   </ul>
   
-  <hr>
-  <p><small>Built at 2026-12-06T06:18:20.157Z. Research only, not trading advice.</small></p>
+  <hr style="margin-top: 48px;">
+  <p style="font-size: 13px; color: #666;">Built at 2026-12-06T07:30:09.669Z. Research only, not trading advice.</p>
 </body>
 </html>
