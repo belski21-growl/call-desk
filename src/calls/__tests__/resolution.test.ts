@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { resolveCall, navDataToReading, ResolutionStatus } from '../resolution.js';
 import { Call, Direction } from '../schema.js';
 import { VERIFIED_FEEDS } from '../../clients/chainlink.js';
@@ -32,6 +32,17 @@ function createReading(nav: number, updatedAt: number, roundId: bigint = 1n): Re
 describe('resolution', () => {
   const issueTime = new Date('2026-12-04T12:00:00.000Z').getTime();
   const issueReading = createReading(346.13, Math.floor(issueTime / 1000));
+
+  // resolveCall reads the REAL clock (Date.now) for the OPEN/VOID boundary,
+  // so freeze time at issue+30h (inside the 24-48h grace window). Without
+  // this, the OPEN tests go VOID once real time passes 7 Dec 12:00 UTC.
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-05T18:00:00.000Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
   
   it('resolves CORRECT when UP and NAV increases', () => {
     const call = createCall({ direction: 'UP', navAtIssue: 346.13 });
@@ -81,11 +92,11 @@ describe('resolution', () => {
   });
   
   it('returns OPEN during 24-48h grace period', () => {
+    // Frozen clock (beforeEach) is issue+30h, inside the grace window.
     const call = createCall({ direction: 'UP', navAtIssue: 346.13 });
-    const now = issueTime + 30 * 3600 * 1000;
-    
+
     const result = resolveCall(call, [issueReading]);
-    
+
     expect(result.status).toBe('OPEN');
   });
   
