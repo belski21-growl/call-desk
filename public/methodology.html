@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology - Base Stocks Call Desk</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.7; }
+    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px; border-radius: 4px; margin-bottom: 20px; }
+    .back-link { display: inline-block; margin-bottom: 20px; }
+    h1, h2, h3 { color: #1a1a1a; }
+    code { background: #f8f9fa; padding: 2px 6px; border-radius: 3px; }
+    pre { background: #f8f9fa; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="disclaimer"><strong>Research only, not trading advice.</strong> This feed publishes directional calls (UP/DOWN, 24h horizon) for Coinbase tokenized stocks on Base chain, scored against Chainlink NAV feeds.</div>
+  
+  <a class="back-link" href="index.html">&larr; Back to Dashboard</a>
+  
+  <h1>Methodology</h1>
+  
+  <h2>Overview</h2>
+  <p>The Call Desk publishes directional price calls for Coinbase tokenized stocks on Base chain (chain ID 8453). Each call predicts whether the Chainlink NAV (Net Asset Value) feed will be higher (UP) or lower (DOWN) after a 24-hour horizon.</p>
+  
+  <h2>Data Sources</h2>
+  <ul>
+    <li><strong>Coinbase Tokenized Stocks API:</strong> https://api.coinbase.com/v1/tokenized-stocks - provides token list, metadata, total supply, and NAV feed registry.</li>
+    <li><strong>Chainlink NAV Feeds:</strong> V3 Aggregator contracts on Base. Function <code>latestRoundData()</code> returns <code>answer</code> (8 decimals, total-return NAV), <code>updatedAt</code>, <code>roundId</code>. Feeds update 24/5 with 0.5% deviation or 24h heartbeat. NAV holds last value outside market hours.</li>
+    <li><strong>DexScreener API:</strong> https://api.dexscreener.com/tokens/v1/base/{address} - provides DEX price, 24h volume, and liquidity for token pairs.</li>
+  </ul>
+  
+  <h2>Verified Tokens and Feeds</h2>
+  <p>Only 14 tokens have Chainlink NAV feeds. Four are verified fixtures:</p>
+  <ul>
+    <li>AAPLc: token 0xb200000000000000000000C2e324d24d7eEcd1fb, feed 0x787f13dEa48Db0897CbCDD985de77809D837F988</li>
+    <li>NVDAc: token 0xb20000000000000000000078ee7ce2fE4908108C, feed 0x04689a41629776563E6822F76f2e57D148d28513</li>
+    <li>METAc: token 0xb2000000000000000000008bC8786B856E61707C, feed 0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D</li>
+    <li>GOOGLc: token 0xb2000000000000000000002D0BA3164cc74f58B7, feed 0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2</li>
+  </ul>
+  
+  <h2>Call Generation</h2>
+  <ul>
+    <li>One call per stock per day maximum.</li>
+    <li>Maximum four calls per day total.</li>
+    <li>Each call includes: unique ID, ticker, token address, feed address, direction (UP/DOWN), issuedAt (ISO 8601), NAV at issue, 24h horizon, confidence (0-1), reasoning (1-3 sentences), EIP-191 signature.</li>
+    <li>Reasoning references only sourced numbers (NAV, DEX price, volume). Unknown values written as "unknown", never zero or invented.</li>
+    <li>If no LLM API key is configured, a clearly labeled stub returns fixture reasoning.</li>
+  </ul>
+  
+  <h2>Resolution Rules</h2>
+  <ul>
+    <li><strong>Resolution NAV:</strong> First FRESH Chainlink reading at or after <code>issuedAt + 24h</code>.</li>
+    <li><strong>FRESH:</strong> <code>updatedAt</code> strictly greater than the reading at issue, and value timestamp within the window.</li>
+    <li><strong>Correct:</strong> sign(resolutionNav - navAtIssue) == direction.</li>
+    <li><strong>Incorrect:</strong> sign(resolutionNav - navAtIssue) != direction.</li>
+    <li><strong>Push:</strong> resolutionNav == navAtIssue (zero change).</li>
+    <li><strong>Open:</strong> No fresh NAV yet at <code>issuedAt + 24h</code>. Remains OPEN through <code>issuedAt + 48h</code> grace period.</li>
+    <li><strong>Void:</strong> If still no fresh NAV by <code>issuedAt + 72h</code>, call becomes VOID.</li>
+    <li>Weekend/holiday gaps: NAV holds last value; staleness matters. Only fresh readings (newer updatedAt) count.</li>
+  </ul>
+  
+  <h2>Signing and Verification</h2>
+  <ul>
+    <li>EIP-191 personal_sign via viem <code>signMessage</code> / <code>verifyMessage</code>.</li>
+    <li>Agent wallet: one generated keypair per project. Private key stored only in .env (never committed).</li>
+    <li>Signing is for call attribution only, not for transactions.</li>
+  </ul>
+  
+  <h2>Public Feed</h2>
+  <ul>
+    <li>Static site generated to <code>public/</code>: <code>index.html</code>, <code>stocks/{ticker}.html</code>, <code>methodology.html</code>, <code>calls.json</code>.</li>
+    <li>Scoreboard shows wins/losses/pushes, win rate, per-stock breakdown, streaks.</li>
+    <li>Each resolved call includes Basescan link to feed contract read.</li>
+    <li>Example calls marked EXAMPLE are clearly labeled and not real.</li>
+  </ul>
+  
+  <hr>
+  <p><small>Built at 2026-12-06T06:18:20.157Z. Research only, not trading advice.</small></p>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "AAPLc-20261205",
+    "ticker": "AAPLc",
+    "tokenAddress": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+    "feedAddress": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+    "direction": "UP",
+    "issuedAt": "2026-12-05T06:17:38.858Z",
+    "navAtIssue": 340.5,
+    "horizonHours": 24,
+    "confidence": 0.65,
+    "reasoning": "EXAMPLE CALL - AAPLc NAV at issue: 340.50. DexScreener price: unknown. 24h volume: unknown. This is a labeled example, not a real call.",
+    "signature": "0x8cd0bc27dc7926f06158dd5a0c298fd87dc269755e3a46861850fa5bbb35c0df225491912a5fc79967e746322b6405ed294b1286f9bef8b6eb32824094ad587e1c",
+    "isExample": true,
+    "resolution": {
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "NVDAc-20261204",
+    "ticker": "NVDAc",
+    "tokenAddress": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+    "direction": "DOWN",
+    "issuedAt": "2026-12-04T06:17:38.858Z",
+    "navAtIssue": 132.8,
+    "horizonHours": 24,
+    "confidence": 0.58,
+    "reasoning": "EXAMPLE CALL - NVDAc NAV at issue: 132.80. DexScreener price: unknown. 24h volume: unknown. This is a labeled example, not a real call.",
+    "signature": "0xfb4537e892fe0fe31882d406cb17297be614bebd3acfe0a5c680fdd42ebd1cd1251d58eed9957fb847954ed891aba3289188865daac08b2feed9434a7da0a12f1b",
+    "isExample": true,
+    "resolution": {
+      "status": "OPEN"
+    }
+  }
+]

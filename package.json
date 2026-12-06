@@ -1,0 +1,21 @@
+{
+  "name": "base-stocks-call-desk",
+  "version": "1.0.0",
+  "description": "Agent that publishes price CALLs for Coinbase tokenized stocks on Base chain",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc",
+    "live:e2e": "tsx scripts/live-e2e.ts",
+    "feed:build": "tsx src/feed/build.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}
