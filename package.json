@@ -6,8 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "build": "tsc",
-    "live:e2e": "tsx scripts/live-e2e.ts",
-    "feed:build": "tsx src/feed/build.ts"
+    "live:e2e": "node --dns-result-order=ipv4first ./node_modules/tsx/dist/cli.mjs scripts/live-e2e.ts",
+    "feed:build": "node --dns-result-order=ipv4first ./node_modules/tsx/dist/cli.mjs src/feed/build.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
