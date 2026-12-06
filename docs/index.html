@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base Stocks Call Desk</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+    h1, h2 { color: #1a1a1a; }
+    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px; border-radius: 4px; margin-bottom: 20px; }
+    .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 30px; }
+    .stat { background: #f8f9fa; padding: 16px; border-radius: 8px; text-align: center; }
+    .stat-value { font-size: 28px; font-weight: bold; color: #1a1a1a; }
+    .stat-label { font-size: 14px; color: #666; }
+    .win { color: #157347; } .loss { color: #b02a37; } .push { color: #664d03; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: #f8f9fa; font-weight: 600; }
+    .status { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .status-CORRECT { background: #d1e7dd; color: #157347; }
+    .status-INCORRECT { background: #f8d7da; color: #b02a37; }
+    .status-PUSH { background: #fff3cd; color: #664d03; }
+    .status-OPEN { background: #cff4fc; color: #087990; }
+    .status-VOID { background: #e2e3e5; color: #41464b; }
+    .example-badge { background: #6c757d; color: white; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+    a { color: #0d6efd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-link { display: inline-block; margin-right: 16px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="disclaimer"><strong>Research only, not trading advice.</strong> This feed publishes directional calls (UP/DOWN, 24h horizon) for Coinbase tokenized stocks on Base chain, scored against Chainlink NAV feeds. All data is public and verifiable.</div>
+  
+  <h1>Base Stocks Call Desk</h1>
+  
+  <div class="nav-link"><a href="methodology.html">Methodology</a></div>
+  <div class="nav-link"><a href="stocks/AAPLc.html">AAPLc</a></div>
+  <div class="nav-link"><a href="stocks/NVDAc.html">NVDAc</a></div>
+  <div class="nav-link"><a href="stocks/METAc.html">METAc</a></div>
+  <div class="nav-link"><a href="stocks/GOOGLc.html">GOOGLc</a></div>
+  <div class="nav-link"><a href="calls.json">Raw JSON</a></div>
+  
+  <h2>Scoreboard</h2>
+  <div class="scoreboard">
+    <div class="stat"><div class="stat-value">2</div><div class="stat-label">Total Calls</div></div>
+    <div class="stat"><div class="stat-value win">0</div><div class="stat-label">Correct</div></div>
+    <div class="stat"><div class="stat-value loss">0</div><div class="stat-label">Incorrect</div></div>
+    <div class="stat"><div class="stat-value push">0</div><div class="stat-label">Push</div></div>
+    <div class="stat"><div class="stat-value">2</div><div class="stat-label">Open</div></div>
+    <div class="stat"><div class="stat-value">0</div><div class="stat-label">Void</div></div>
+    <div class="stat"><div class="stat-value">0.0%</div><div class="stat-label">Win Rate</div></div>
+    <div class="stat"><div class="stat-value">0 (NONE)</div><div class="stat-label">Current Streak</div></div>
+    <div class="stat"><div class="stat-value">0</div><div class="stat-label">Longest Streak</div></div>
+  </div>
+  
+  <h2>Open Calls</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Ticker</th><th>Issued</th><th>Direction</th><th>NAV at Issue</th><th>Confidence</th><th>Status</th><th>Resolution NAV</th></tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td>AAPLc-20261205 <span class="example-badge">EXAMPLE</span></td>
+          <td>AAPLc</td>
+          <td>12/5/2026, 6:17:38 AM</td>
+          <td>UP</td>
+          <td>340.50</td>
+          <td>65%</td>
+          <td><span class="status status-OPEN">OPEN</span></td>
+          <td>-</td>
+        </tr>
+      
+        <tr>
+          <td>NVDAc-20261204 <span class="example-badge">EXAMPLE</span></td>
+          <td>NVDAc</td>
+          <td>12/4/2026, 6:17:38 AM</td>
+          <td>DOWN</td>
+          <td>132.80</td>
+          <td>58%</td>
+          <td><span class="status status-OPEN">OPEN</span></td>
+          <td>-</td>
+        </tr>
+      
+    </tbody>
+  </table>
+  
+  <h2>Resolved Calls</h2>
+  <p>No resolved calls.</p>
+  
+  <hr>
+  <p><small>Built at 2026-12-06T06:18:20.150Z. Data sources: Coinbase Tokenized Stocks API, Chainlink NAV feeds on Base, DexScreener.</small></p>
+</body>
+</html>
