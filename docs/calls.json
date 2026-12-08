@@ -5,7 +5,7 @@
     "tokenAddress": "0xb200000000000000000000C2e324d24d7eEcd1fb",
     "feedAddress": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
     "direction": "UP",
-    "issuedAt": "2026-12-07T04:12:42.421Z",
+    "issuedAt": "2026-12-07T08:59:18.254Z",
     "navAtIssue": 340.5,
     "horizonHours": 24,
     "confidence": 0.65,
@@ -22,7 +22,7 @@
     "tokenAddress": "0xb20000000000000000000078ee7ce2fE4908108C",
     "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
     "direction": "DOWN",
-    "issuedAt": "2026-12-06T04:12:42.421Z",
+    "issuedAt": "2026-12-06T08:59:18.254Z",
     "navAtIssue": 132.8,
     "horizonHours": 24,
     "confidence": 0.58,
@@ -71,12 +71,12 @@
     "signature": "0x71f853d9d5fbccc6dbfa81e5f282e33774068083b1af2ee30596f5042a4a0ecd4f1e89aa177477aa866dc7a124be0b9c982dc6630d59e5ad48aea565ced45db61b",
     "resolution": {
       "status": "INCORRECT",
-      "resolutionNav": 133.31469841,
-      "resolutionAt": "2026-12-08T02:34:13.000Z",
+      "resolutionNav": 133.31013306,
+      "resolutionAt": "2026-12-08T08:45:25.000Z",
       "evidence": {
         "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
-        "roundId": "36893488147419105522",
-        "updatedAt": 1796697253,
+        "roundId": "36893488147419105526",
+        "updatedAt": 1796719525,
         "basescanUrl": "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513#readContract"
       }
     }
@@ -95,12 +95,12 @@
     "signature": "0xf3363f023b7d8c0c3944c0e14839f7b2b7fcacceb74693fd9fc84bdfe071bc8f5759f266bef57cbf94e07dada694b76927564d2ddfc10752883cee288b3a4b6b1c",
     "resolution": {
       "status": "INCORRECT",
-      "resolutionNav": 652.94982634,
-      "resolutionAt": "2026-12-07T22:26:26.000Z",
+      "resolutionNav": 656.27963107,
+      "resolutionAt": "2026-12-08T05:04:10.000Z",
       "evidence": {
         "feedAddress": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D",
-        "roundId": "36893488147419104942",
-        "updatedAt": 1796682386,
+        "roundId": "36893488147419104943",
+        "updatedAt": 1796706250,
         "basescanUrl": "https://basescan.org/address/0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D#readContract"
       }
     }
@@ -119,12 +119,12 @@
     "signature": "0xb988e83bc7b1225e0259c0f7a6f40006c8f65c4b0e824c09de11ec9774c380aa62d156a51d00d51cbfe4fe7a1852726344f14ccd9a729b0ec62d62ae5d783a061c",
     "resolution": {
       "status": "INCORRECT",
-      "resolutionNav": 287.75355133,
-      "resolutionAt": "2026-12-07T20:52:54.000Z",
+      "resolutionNav": 289.21394215,
+      "resolutionAt": "2026-12-08T05:01:11.000Z",
       "evidence": {
         "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
-        "roundId": "36893488147419104364",
-        "updatedAt": 1796676774,
+        "roundId": "36893488147419104365",
+        "updatedAt": 1796706071,
         "basescanUrl": "https://basescan.org/address/0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2#readContract"
       }
     }
