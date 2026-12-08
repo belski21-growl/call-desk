@@ -10,7 +10,18 @@
     "horizonHours": 24,
     "confidence": 0.62,
     "reasoning": "DEX price of 345.7 is below Chainlink NAV of 346.13313969, implying a modest discount to net asset value. This discount suggests potential mean-reversion upward toward NAV, with 24h DEX volume of 4347919.78 providing reasonable liquidity.",
-    "signature": "0x1a4b114736e64fc9ab2f97cb6e6e88640fe83393b1de8c76052c01716162e88d15e2d2e11b1dec5692760e7f92567ff473a4cfe1d18fa593cfdb1b78e28db9fe1b"
+    "signature": "0x1a4b114736e64fc9ab2f97cb6e6e88640fe83393b1de8c76052c01716162e88d15e2d2e11b1dec5692760e7f92567ff473a4cfe1d18fa593cfdb1b78e28db9fe1b",
+    "resolution": {
+      "status": "CORRECT",
+      "resolutionNav": 346.88348997,
+      "resolutionAt": "2026-12-07T09:54:08.000Z",
+      "evidence": {
+        "feedAddress": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+        "roundId": "36893488147419103913",
+        "updatedAt": 1796637248,
+        "basescanUrl": "https://basescan.org/address/0x787f13dEa48Db0897CbCDD985de77809D837F988#readContract"
+      }
+    }
   },
   {
     "id": "NVDAc-20261206",
@@ -23,7 +34,18 @@
     "horizonHours": 24,
     "confidence": 0.54,
     "reasoning": "The DEX price of 134.16 trades at a slight premium to the Chainlink NAV of 134.07948788, implying modest buy-side pressure on NVDAc. With 24h DEX volume of 26703459.96 providing liquidity, this small premium suggests a mild upward bias, though the gap is thin enough to keep conviction low.",
-    "signature": "0x71f853d9d5fbccc6dbfa81e5f282e33774068083b1af2ee30596f5042a4a0ecd4f1e89aa177477aa866dc7a124be0b9c982dc6630d59e5ad48aea565ced45db61b"
+    "signature": "0x71f853d9d5fbccc6dbfa81e5f282e33774068083b1af2ee30596f5042a4a0ecd4f1e89aa177477aa866dc7a124be0b9c982dc6630d59e5ad48aea565ced45db61b",
+    "resolution": {
+      "status": "CORRECT",
+      "resolutionNav": 136.28827542,
+      "resolutionAt": "2026-12-07T09:35:08.000Z",
+      "evidence": {
+        "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+        "roundId": "36893488147419105476",
+        "updatedAt": 1796636108,
+        "basescanUrl": "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513#readContract"
+      }
+    }
   },
   {
     "id": "METAc-20261206",
@@ -36,7 +58,18 @@
     "horizonHours": 24,
     "confidence": 0.55,
     "reasoning": "DEX price of 619.19 sits slightly above the Chainlink NAV of 617.80980313, a premium of roughly 0.2%, which historically leans toward mild mean-reversion back toward intrinsic value. With 24h DEX volume of 7970504.62 providing adequate liquidity but no strong momentum signal, the modest premium favors a slight downward drift.",
-    "signature": "0xf3363f023b7d8c0c3944c0e14839f7b2b7fcacceb74693fd9fc84bdfe071bc8f5759f266bef57cbf94e07dada694b76927564d2ddfc10752883cee288b3a4b6b1c"
+    "signature": "0xf3363f023b7d8c0c3944c0e14839f7b2b7fcacceb74693fd9fc84bdfe071bc8f5759f266bef57cbf94e07dada694b76927564d2ddfc10752883cee288b3a4b6b1c",
+    "resolution": {
+      "status": "INCORRECT",
+      "resolutionNav": 628.48422663,
+      "resolutionAt": "2026-12-07T11:41:29.000Z",
+      "evidence": {
+        "feedAddress": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D",
+        "roundId": "36893488147419104918",
+        "updatedAt": 1796643689,
+        "basescanUrl": "https://basescan.org/address/0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D#readContract"
+      }
+    }
   },
   {
     "id": "GOOGLc-20261206",
@@ -49,7 +82,18 @@
     "horizonHours": 24,
     "confidence": 0.45,
     "reasoning": "The DEX price of 282.99 trades at a small premium of roughly 0.24% to the Chainlink NAV of 282.31642666, which favors mild mean-reversion pressure rather than continued upside. With 24h DEX volume of 10701709.68 showing no decisive directional signal beyond that premium, a modest pullback toward NAV is the more likely 24-hour path.",
-    "signature": "0xb988e83bc7b1225e0259c0f7a6f40006c8f65c4b0e824c09de11ec9774c380aa62d156a51d00d51cbfe4fe7a1852726344f14ccd9a729b0ec62d62ae5d783a061c"
+    "signature": "0xb988e83bc7b1225e0259c0f7a6f40006c8f65c4b0e824c09de11ec9774c380aa62d156a51d00d51cbfe4fe7a1852726344f14ccd9a729b0ec62d62ae5d783a061c",
+    "resolution": {
+      "status": "INCORRECT",
+      "resolutionNav": 288.08360075,
+      "resolutionAt": "2026-12-07T09:02:54.000Z",
+      "evidence": {
+        "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+        "roundId": "36893488147419104356",
+        "updatedAt": 1796634174,
+        "basescanUrl": "https://basescan.org/address/0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2#readContract"
+      }
+    }
   },
   {
     "id": "METAc-20261207",
@@ -62,7 +106,18 @@
     "horizonHours": 24,
     "confidence": 0.55,
     "reasoning": "DEX price of 625.5 sits slightly above the Chainlink NAV of 624.6098091, a premium of roughly 0.14%, with 24h DEX volume of 8061809.22 indicating moderate activity but no strong directional pressure. The thin premium suggests limited upside momentum, so I lean modestly DOWN toward NAV convergence.",
-    "signature": "0x8f4d482a4af1b5c1d795199c146df4a2f9159fac67fecdfbceeb9300328fc45a4b0cf1a1b138f6b60251ef83b6e354fe6419718d3ff8c4af9d0a1d96d4d4165d1b"
+    "signature": "0x8f4d482a4af1b5c1d795199c146df4a2f9159fac67fecdfbceeb9300328fc45a4b0cf1a1b138f6b60251ef83b6e354fe6419718d3ff8c4af9d0a1d96d4d4165d1b",
+    "resolution": {
+      "status": "INCORRECT",
+      "resolutionNav": 659.56140035,
+      "resolutionAt": "2026-12-08T09:10:18.000Z",
+      "evidence": {
+        "feedAddress": "0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D",
+        "roundId": "36893488147419104944",
+        "updatedAt": 1796721018,
+        "basescanUrl": "https://basescan.org/address/0x6526aE6797A76123638b863AeE4dD27Ba4E4b27D#readContract"
+      }
+    }
   },
   {
     "id": "NVDAc-20261207",
@@ -75,7 +130,18 @@
     "horizonHours": 24,
     "confidence": 0.55,
     "reasoning": "The DEX price of 137.21 sits slightly above the Chainlink NAV of 137.03045532, implying a modest premium that favors mean reversion toward NAV. With 24h DEX volume at 25129473.67 but no order-book or momentum data, conviction is limited.",
-    "signature": "0x6d83da6ccd03cf550e3a850e38919d0eb98205fe6a6f819856575beaf170ebce14b99d3a7b61ded5ee48b6f74ccc9073d38371f303537c5a385f0da5c02f54681c"
+    "signature": "0x6d83da6ccd03cf550e3a850e38919d0eb98205fe6a6f819856575beaf170ebce14b99d3a7b61ded5ee48b6f74ccc9073d38371f303537c5a385f0da5c02f54681c",
+    "resolution": {
+      "status": "CORRECT",
+      "resolutionNav": 134.00604839,
+      "resolutionAt": "2026-12-08T09:03:56.000Z",
+      "evidence": {
+        "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+        "roundId": "36893488147419105527",
+        "updatedAt": 1796720636,
+        "basescanUrl": "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513#readContract"
+      }
+    }
   },
   {
     "id": "GOOGLc-20261207",
@@ -88,6 +154,9 @@
     "horizonHours": 24,
     "confidence": 0.55,
     "reasoning": "DEX price of 287.55 sits above the Chainlink NAV of 286.51316182, a modest premium that argues for downward mean reversion over 24 hours. DEX volume is 8813467.62, but with no price-history or trend data, confidence is limited.",
-    "signature": "0xb9f7ad2369b27ddf9fc7917de69c59eab9e600b1d93f0aee5c4828cfe089023c2d46bc2941803723c82eb4e6dabf3e68005aacf316532b4ab53e9d149882963d1c"
+    "signature": "0xb9f7ad2369b27ddf9fc7917de69c59eab9e600b1d93f0aee5c4828cfe089023c2d46bc2941803723c82eb4e6dabf3e68005aacf316532b4ab53e9d149882963d1c",
+    "resolution": {
+      "status": "OPEN"
+    }
   }
 ]

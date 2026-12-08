@@ -2,25 +2,27 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { Call, generateCallId } from '../calls/schema.js';
-import { ResolutionResult, ResolutionStatus, navDataToReading, resolveCall } from '../calls/resolution.js';
-import { VERIFIED_FEEDS, VerifiedTicker, fetchAllVerifiedNavs } from '../clients/chainlink.js';
+import { navDataToReading } from '../calls/resolution.js';
+import { VERIFIED_FEEDS, VerifiedTicker, fetchAllVerifiedNavs, fetchRoundHistory } from '../clients/chainlink.js';
 import { calculateScoreboard, ScoreboardStats, CallWithResolution } from './scoreboard.js';
 import { Signer } from '../calls/signer.js';
+import {
+  StoredCall,
+  isTerminalResolution,
+  resolveWithFreeze,
+  saveStoredCalls
+} from './freeze.js';
 
 const __dirname = join(fileURLToPath(import.meta.url), '..');
 const PROJECT_ROOT = join(__dirname, '..', '..');
 const PUBLIC_DIR = join(PROJECT_ROOT, 'public');
 const STOCKS_DIR = join(PUBLIC_DIR, 'stocks');
-
-interface StoredCall extends Call {
-  resolution?: ResolutionResult;
-}
+const CALLS_PATH = join(PROJECT_ROOT, 'data', 'calls.json');
 
 function loadStoredCalls(): StoredCall[] {
-  const callsPath = join(PROJECT_ROOT, 'data', 'calls.json');
-  if (!existsSync(callsPath)) return [];
+  if (!existsSync(CALLS_PATH)) return [];
   try {
-    return JSON.parse(readFileSync(callsPath, 'utf-8'));
+    return JSON.parse(readFileSync(CALLS_PATH, 'utf-8'));
   } catch {
     return [];
   }
@@ -90,29 +92,85 @@ async function buildFeed() {
 
   const storedCalls = loadStoredCalls();
   const exampleCalls = await createExampleCalls(signer);
-  
+
   const allCalls: CallWithResolution[] = [...exampleCalls, ...storedCalls];
-  
+
   const navReadingsMap = new Map<string, ReturnType<typeof navDataToReading>[]>();
-  
-  try {
-    const currentNavs = await fetchAllVerifiedNavs();
-    for (const [ticker, navData] of Object.entries(currentNavs)) {
-      const reading = navDataToReading(navData);
-      if (!navReadingsMap.has(ticker)) navReadingsMap.set(ticker, []);
-      navReadingsMap.get(ticker)!.push(reading);
+
+  // First resolution must use the FIRST fresh reading at/after the horizon,
+  // which only the full round history can tell. Fetch history per ticker
+  // that still has an unresolved real call, walking back to its earliest
+  // issue time. Frozen (terminal) calls need no readings at all.
+  // If history fetch fails for a ticker, fall back to latest-only (the old
+  // behaviour) and warn loudly: that build's first-resolutions are NOT
+  // trustworthy and must not be treated as canonical.
+  const unresolvedTickers = new Set<string>();
+  for (const call of storedCalls) {
+    if (!call.isExample && !isTerminalResolution(call.resolution)) {
+      unresolvedTickers.add(call.ticker);
     }
-  } catch (error) {
-    console.warn('Could not fetch live NAV data for resolution:', error);
   }
-  
+
+  for (const ticker of unresolvedTickers) {
+    const feedAddress = VERIFIED_FEEDS[ticker as VerifiedTicker].feedAddress;
+    const earliestIssue = Math.min(
+      ...storedCalls
+        .filter(c => c.ticker === ticker && !c.isExample && !isTerminalResolution(c.resolution))
+        .map(c => new Date(c.issuedAt).getTime())
+    );
+    try {
+      const history = await fetchRoundHistory(feedAddress, earliestIssue, 100);
+      navReadingsMap.set(
+        ticker,
+        history.map(r => ({
+          nav: r.answer,
+          updatedAt: r.updatedAt,
+          roundId: r.roundId,
+          feedAddress
+        }))
+      );
+      const oldest = history[0];
+      console.log(`Round history for ${ticker}: ${history.length} rounds back to ${oldest ? new Date(oldest.updatedAt * 1000).toISOString() : 'n/a'}`);
+    } catch (error) {
+      console.warn(`WARNING: round-history fetch failed for ${ticker}, falling back to latest-only readings (first-resolutions from this build are NOT canonical):`, error);
+    }
+  }
+
+  // Latest-only fallback for tickers whose history fetch failed (or that
+  // have no history yet): one reading per feed, as before.
+  const needLatest = [...unresolvedTickers].filter(t => !navReadingsMap.has(t));
+  if (needLatest.length > 0) {
+    try {
+      const currentNavs = await fetchAllVerifiedNavs();
+      for (const ticker of needLatest) {
+        const navData = currentNavs[ticker as VerifiedTicker];
+        if (!navData) continue;
+        const reading = navDataToReading(navData);
+        if (!navReadingsMap.has(ticker)) navReadingsMap.set(ticker, []);
+        navReadingsMap.get(ticker)!.push(reading);
+      }
+    } catch (error) {
+      console.warn('Could not fetch live NAV data for resolution:', error);
+    }
+  }
+
+  let newlyResolvedCount = 0;
   for (const call of allCalls) {
     if (call.isExample) {
       call.resolution = { status: 'OPEN' };
       continue;
     }
     const readings = navReadingsMap.get(call.ticker) || [];
-    call.resolution = resolveCall(call, readings);
+    const { resolution, newlyTerminal } = resolveWithFreeze(call, readings);
+    call.resolution = resolution;
+    if (newlyTerminal) newlyResolvedCount++;
+  }
+
+  // Freeze: persist every newly-terminal resolution to data/calls.json so
+  // the next build reuses it verbatim instead of recomputing.
+  if (newlyResolvedCount > 0) {
+    saveStoredCalls(storedCalls, CALLS_PATH);
+    console.log(`Froze ${newlyResolvedCount} newly-resolved call(s) into data/calls.json`);
   }
   
   const scoreboard = calculateScoreboard(allCalls);
