@@ -132,6 +132,77 @@ async function buildFeed() {
   console.log(`Scoreboard: ${scoreboard.correct}W / ${scoreboard.incorrect}L / ${scoreboard.push}P (${(scoreboard.winRate * 100).toFixed(1)}%)`);
 }
 
+const SHARED_CSS = `/* Call Desk design tokens (design-dna Phase 3, from user description:
+   dark trading-desk, not plain white):
+   desk bg #0E141B | panel #161E27 | table head #1C2632 | hairline #26313E |
+   ink #E8EEF4 | muted #93A1B0 | accent Base blue #2E7CF6 (links #6EA8FE) |
+   bull #34D399 | bear #F87171 | push #FBBF24 | open #38BDF8 | void #A8B6C6 |
+   Type: system sans for headings/body, system mono for tickers/NAV/IDs/
+   addresses/stat numbers (tabular-nums). One shared sheet for all 3 pages. */
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; max-width: 1024px; margin: 0 auto; padding: 28px 20px 48px; line-height: 1.6; color: #E8EEF4; background-color: #0E141B; background-image: radial-gradient(900px 320px at 50% -80px, rgba(46,124,246,.20), rgba(46,124,246,0) 70%), linear-gradient(rgba(147,161,176,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(147,161,176,.05) 1px, transparent 1px); background-size: auto, 100% 28px, 28px 100%; }
+    h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 6px; }
+    h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin: 36px 0 14px; padding-left: 12px; border-left: 3px solid #2E7CF6; }
+    .subtitle { color: #93A1B0; margin: 0 0 24px; max-width: 68ch; }
+    .disclaimer { background: rgba(232,161,60,.10); border: 1px solid rgba(232,161,60,.45); color: #F3D9A4; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
+    .disclaimer strong { color: #FBD38D; }
+    .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; margin-bottom: 28px; background: #26313E; border: 1px solid #26313E; border-radius: 8px; overflow: hidden; }
+    .stat { background: #161E27; padding: 16px 14px; text-align: left; }
+    .stat-value { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; font-size: 26px; font-weight: 700; color: #E8EEF4; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 12px; color: #93A1B0; margin-top: 4px; letter-spacing: .04em; }
+    .win { color: #34D399; } .loss { color: #F87171; } .push { color: #FBBF24; } .open { color: #38BDF8; } .void { color: #A8B6C6; }
+    .table-wrap { overflow-x: auto; margin-bottom: 28px; border: 1px solid #26313E; border-radius: 8px; background: #161E27; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #26313E; vertical-align: top; font-variant-numeric: tabular-nums; }
+    th { background: #1C2632; font-weight: 600; color: #C7D2DE; white-space: nowrap; font-size: 12px; letter-spacing: .03em; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(46,124,246,.06); }
+    td:first-child { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+    .dir-up { color: #34D399; font-weight: 700; font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; }
+    .dir-down { color: #F87171; font-weight: 700; font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+    .status-CORRECT { background: rgba(52,211,153,.12); color: #34D399; border-color: rgba(52,211,153,.40); }
+    .status-INCORRECT { background: rgba(248,113,113,.12); color: #F87171; border-color: rgba(248,113,113,.40); }
+    .status-PUSH { background: rgba(251,191,36,.12); color: #FBBF24; border-color: rgba(251,191,36,.40); }
+    .status-OPEN { background: rgba(56,189,248,.12); color: #38BDF8; border-color: rgba(56,189,248,.40); }
+    .status-VOID { background: rgba(148,163,184,.14); color: #A8B6C6; border-color: rgba(148,163,184,.40); }
+    .example-badge { background: #26313E; color: #CBD5E1; border: 1px solid #3A4A5C; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; margin-left: 6px; vertical-align: middle; }
+    a { color: #6EA8FE; text-decoration: none; }
+    a:hover { color: #9CC2FF; text-decoration: underline; }
+    a:focus-visible { outline: 2px solid #2E7CF6; outline-offset: 2px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; padding: 14px 0; border-top: 1px solid #26313E; border-bottom: 1px solid #26313E; }
+    .nav-link { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid #26313E; border-radius: 6px; background: #161E27; color: #C7D2DE; }
+    .nav-link:hover { border-color: #2E7CF6; color: #FFFFFF; text-decoration: none; }
+    .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; }
+    .section-divider { margin: 32px 0; border-top: 1px solid #26313E; }
+    .empty-state { color: #93A1B0; font-style: italic; padding: 16px 0; }
+    .confidence-bar { display: inline-block; width: 80px; height: 6px; background: #26313E; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-left: 8px; }
+    .confidence-fill { height: 100%; background: #2E7CF6; }
+    .meta { background: #161E27; border: 1px solid #26313E; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px; }
+    .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
+    .meta-item { flex: 1; min-width: 200px; }
+    .meta-label { font-weight: 600; color: #C7D2DE; margin-bottom: 4px; }
+    .meta-value { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; color: #A8B6C6; word-break: break-all; }
+    .record { font-size: 14px; color: #93A1B0; margin-top: 8px; }
+    .evidence { font-size: 13px; color: #93A1B0; line-height: 1.5; }
+    .evidence a { font-weight: 500; }
+    .reasoning { color: #D5DEE8; background: #101820; border-left: 3px solid #2E7CF6; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.5; }
+    .reasoning-label { font-weight: 600; color: #C7D2DE; margin-bottom: 6px; display: block; font-size: 13px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code { background: #0B1118; border: 1px solid #26313E; color: #93C5FD; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; }
+    .card { background: #161E27; border: 1px solid #26313E; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .card h3 { margin-top: 0; margin-bottom: 12px; font-size: 16px; }
+    .feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+    .feed-label { font-weight: 600; color: #C7D2DE; }
+    .feed-value { font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; color: #A8B6C6; }
+    .footer-rule { border: none; border-top: 1px solid #26313E; margin-top: 40px; }
+    .footer { font-size: 13px; color: #7C8B9A; }
+    @media (max-width: 640px) { body { padding: 20px 14px 40px; } h1 { font-size: 24px; } .stat-value { font-size: 22px; } th, td { padding: 9px 10px; } .feed-row { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+`;
+
 function generateIndexHtml(calls: CallWithResolution[], scoreboard: ScoreboardStats): string {
   const openCalls = calls.filter(c => !c.resolution || c.resolution.status === 'OPEN');
   const resolvedCalls = calls.filter(c => c.resolution && ['CORRECT', 'INCORRECT', 'PUSH', 'VOID'].includes(c.resolution.status));
@@ -143,35 +214,7 @@ function generateIndexHtml(calls: CallWithResolution[], scoreboard: ScoreboardSt
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Base Stocks Call Desk</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #1a1a1a; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    .subtitle { color: #666; margin-bottom: 24px; }
-    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
-    .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
-    .stat { background: #f8f9fa; padding: 16px; border-radius: 8px; text-align: center; border: 1px solid #eee; }
-    .stat-value { font-size: 28px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
-    .stat-label { font-size: 13px; color: #666; margin-top: 4px; }
-    .win { color: #157347; } .loss { color: #b02a37; } .push { color: #664d03; } .open { color: #087990; } .void { color: #41464b; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 14px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-    th { background: #f8f9fa; font-weight: 600; color: #333; white-space: nowrap; }
-    tr:hover td { background: #fafafa; }
-    .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .status-CORRECT { background: #d1e7dd; color: #157347; }
-    .status-INCORRECT { background: #f8d7da; color: #b02a37; }
-    .status-PUSH { background: #fff3cd; color: #664d03; }
-    .status-OPEN { background: #cff4fc; color: #087990; }
-    .status-VOID { background: #e2e3e5; color: #41464b; }
-    .example-badge { background: #6c757d; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 6px; vertical-align: middle; }
-    a { color: #0d6efd; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding: 12px 0; border-bottom: 1px solid #eee; }
-    .nav-link { font-size: 14px; }
-    .section-divider { margin: 32px 0; border-top: 1px solid #eee; }
-    .empty-state { color: #666; font-style: italic; padding: 16px 0; }
-    .confidence-bar { display: inline-block; width: 80px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-left: 8px; }
-    .confidence-fill { height: 100%; background: #0d6efd; }
+${SHARED_CSS}
   </style>
 </head>
 <body>
@@ -203,15 +246,15 @@ function generateIndexHtml(calls: CallWithResolution[], scoreboard: ScoreboardSt
   </div>
   
   <h2>Open Calls</h2>
-  ${openCalls.length === 0 ? '<p class="empty-state">No open calls.</p>' : generateCallsTable(openCalls)}
+  ${openCalls.length === 0 ? '<p class="empty-state">No open calls.</p>' : '<div class="table-wrap">' + generateCallsTable(openCalls) + '</div>'}
   
   <div class="section-divider"></div>
   
   <h2>Resolved Calls</h2>
-  ${resolvedCalls.length === 0 ? '<p class="empty-state">No resolved calls.</p>' : generateCallsTable(resolvedCalls)}
+  ${resolvedCalls.length === 0 ? '<p class="empty-state">No resolved calls.</p>' : '<div class="table-wrap">' + generateCallsTable(resolvedCalls) + '</div>'}
   
-  <hr style="margin-top: 40px;">
-  <p style="font-size: 13px; color: #666;">Built at ${new Date().toISOString()}. Data sources: Coinbase Tokenized Stocks API, Chainlink NAV feeds on Base, DexScreener.</p>
+  <hr class="footer-rule">
+  <p class="footer">Built at ${new Date().toISOString()}. Data sources: Coinbase Tokenized Stocks API, Chainlink NAV feeds on Base, DexScreener.</p>
 </body>
 </html>`;
 }
@@ -231,37 +274,7 @@ function generateStockHtml(ticker: string, calls: CallWithResolution[], scoreboa
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${ticker} - Base Stocks Call Desk</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #1a1a1a; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    .subtitle { color: #666; margin-bottom: 24px; }
-    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 14px; }
-    .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; }
-    .meta { background: #f8f9fa; border: 1px solid #eee; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px; }
-    .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
-    .meta-item { flex: 1; min-width: 200px; }
-    .meta-label { font-weight: 600; color: #333; margin-bottom: 4px; }
-    .meta-value { font-family: monospace; font-size: 13px; color: #444; word-break: break-all; }
-    .record { font-size: 14px; color: #666; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 14px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
-    th { background: #f8f9fa; font-weight: 600; color: #333; white-space: nowrap; }
-    tr:hover td { background: #fafafa; }
-    .status { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-    .status-CORRECT { background: #d1e7dd; color: #157347; }
-    .status-INCORRECT { background: #f8d7da; color: #b02a37; }
-    .status-PUSH { background: #fff3cd; color: #664d03; }
-    .status-OPEN { background: #cff4fc; color: #087990; }
-    .status-VOID { background: #e2e3e5; color: #41464b; }
-    .example-badge { background: #6c757d; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 6px; vertical-align: middle; }
-    .evidence { font-size: 13px; color: #555; line-height: 1.5; }
-    .evidence a { font-weight: 500; }
-    .reasoning { font-style: italic; color: #333; background: #fafafa; border-left: 3px solid #0d6efd; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; line-height: 1.5; }
-    .reasoning-label { font-weight: 600; color: #333; margin-bottom: 6px; display: block; font-style: normal; font-size: 13px; }
-    .confidence-bar { display: inline-block; width: 80px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; vertical-align: middle; margin-left: 8px; }
-    .confidence-fill { height: 100%; background: #0d6efd; }
-    .empty-state { color: #666; font-style: italic; padding: 16px 0; }
-    .section-divider { margin: 32px 0; border-top: 1px solid #eee; }
+${SHARED_CSS}
   </style>
 </head>
 <body>
@@ -286,15 +299,15 @@ function generateStockHtml(ticker: string, calls: CallWithResolution[], scoreboa
   </div>
   
   <h2>Open Calls</h2>
-  ${openCalls.length === 0 ? '<p class="empty-state">No open calls for this stock.</p>' : generateStockCallsTable(openCalls)}
+  ${openCalls.length === 0 ? '<p class="empty-state">No open calls for this stock.</p>' : '<div class="table-wrap">' + generateStockCallsTable(openCalls) + '</div>'}
   
   <div class="section-divider"></div>
   
   <h2>Resolved Calls</h2>
-  ${resolvedCalls.length === 0 ? '<p class="empty-state">No resolved calls for this stock.</p>' : generateStockCallsTable(resolvedCalls)}
+  ${resolvedCalls.length === 0 ? '<p class="empty-state">No resolved calls for this stock.</p>' : '<div class="table-wrap">' + generateStockCallsTable(resolvedCalls) + '</div>'}
   
-  <hr style="margin-top: 40px;">
-  <p style="font-size: 13px; color: #666;">Built at ${new Date().toISOString()}. Research only, not trading advice.</p>
+  <hr class="footer-rule">
+  <p class="footer">Built at ${new Date().toISOString()}. Research only, not trading advice.</p>
 </body>
 </html>`;
 }
@@ -309,7 +322,7 @@ function generateStockCallsTable(calls: CallWithResolution[]): string {
         <tr>
           <td>${call.id}${call.isExample ? ' <span class="example-badge">EXAMPLE</span>' : ''}</td>
           <td>${new Date(call.issuedAt).toLocaleString()}</td>
-          <td>${call.direction}</td>
+          <td><span class="${call.direction === 'UP' ? 'dir-up' : 'dir-down'}">${call.direction}</span></td>
           <td>${call.navAtIssue.toFixed(2)}</td>
           <td>${(call.confidence * 100).toFixed(0)}%<span class="confidence-bar"><span class="confidence-fill" style="width: ${Math.round(call.confidence * 100)}%"></span></span></td>
           <td><span class="status status-${call.resolution?.status || 'OPEN'}">${call.resolution?.status || 'OPEN'}</span></td>
@@ -341,7 +354,7 @@ function generateCallsTable(calls: CallWithResolution[]): string {
           <td>${call.id}${call.isExample ? ' <span class="example-badge">EXAMPLE</span>' : ''}</td>
           <td>${call.ticker}</td>
           <td>${new Date(call.issuedAt).toLocaleString()}</td>
-          <td>${call.direction}</td>
+          <td><span class="${call.direction === 'UP' ? 'dir-up' : 'dir-down'}">${call.direction}</span></td>
           <td>${call.navAtIssue.toFixed(2)}</td>
           <td>${(call.confidence * 100).toFixed(0)}%<span class="confidence-bar"><span class="confidence-fill" style="width: ${Math.round(call.confidence * 100)}%"></span></span></td>
           <td><span class="status status-${call.resolution?.status || 'OPEN'}">${call.resolution?.status || 'OPEN'}</span></td>
@@ -360,20 +373,7 @@ function generateMethodologyHtml(): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Methodology - Base Stocks Call Desk</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.7; color: #1a1a1a; }
-    h1 { font-size: 28px; margin-bottom: 4px; }
-    h2 { font-size: 20px; margin-top: 36px; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-    .subtitle { color: #666; margin-bottom: 28px; }
-    .disclaimer { background: #fff3cd; border: 1px solid #ffc107; padding: 12px 16px; border-radius: 6px; margin-bottom: 28px; font-size: 14px; }
-    .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
-    .card { background: #f8f9fa; border: 1px solid #eee; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
-    .card h3 { margin-top: 0; margin-bottom: 12px; font-size: 16px; }
-    .feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; font-size: 14px; }
-    .feed-label { font-weight: 600; color: #333; }
-    .feed-value { font-family: monospace; font-size: 13px; color: #444; }
+${SHARED_CSS}
   </style>
 </head>
 <body>
@@ -439,8 +439,8 @@ function generateMethodologyHtml(): string {
     <li>Example calls marked EXAMPLE are clearly labeled and not real.</li>
   </ul>
   
-  <hr style="margin-top: 48px;">
-  <p style="font-size: 13px; color: #666;">Built at ${new Date().toISOString()}. Research only, not trading advice.</p>
+  <hr class="footer-rule">
+  <p class="footer">Built at ${new Date().toISOString()}. Research only, not trading advice.</p>
 </body>
 </html>`;
 }
