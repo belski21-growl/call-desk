@@ -156,6 +156,46 @@
     "reasoning": "DEX price of 287.55 sits above the Chainlink NAV of 286.51316182, a modest premium that argues for downward mean reversion over 24 hours. DEX volume is 8813467.62, but with no price-history or trend data, confidence is limited.",
     "signature": "0xb9f7ad2369b27ddf9fc7917de69c59eab9e600b1d93f0aee5c4828cfe089023c2d46bc2941803723c82eb4e6dabf3e68005aacf316532b4ab53e9d149882963d1c",
     "resolution": {
+      "status": "INCORRECT",
+      "resolutionNav": 290.67457748,
+      "resolutionAt": "2026-12-08T12:00:25.000Z",
+      "evidence": {
+        "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+        "roundId": "36893488147419104366",
+        "updatedAt": 1796731225,
+        "basescanUrl": "https://basescan.org/address/0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2#readContract"
+      }
+    }
+  },
+  {
+    "id": "AAPLc-20261209",
+    "ticker": "AAPLc",
+    "tokenAddress": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+    "feedAddress": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+    "direction": "UP",
+    "issuedAt": "2026-12-09T08:58:24.415Z",
+    "navAtIssue": 352.89149481,
+    "horizonHours": 24,
+    "confidence": 0.55,
+    "reasoning": "The DEX price of 352.87 sits marginally below the Chainlink NAV of 352.89149481, a discount of roughly 0.006% that implies slight upward arbitrage pressure toward fair value. With 24h DEX volume of 3291054.8 providing adequate liquidity for that convergence, the bias is mildly positive, though the gap is too small to support high conviction.",
+    "signature": "0xa89b23c9e301553be08baae5cdcaf0706b415a70d056bf556bb7c88df33faece2536c597f2c5e8dc955d472f5dc39ef1bb4af174d247a54dd761a257708cacaa1c",
+    "resolution": {
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "GOOGLc-20261209",
+    "ticker": "GOOGLc",
+    "tokenAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+    "direction": "DOWN",
+    "issuedAt": "2026-12-09T08:58:24.415Z",
+    "navAtIssue": 282.38752617,
+    "horizonHours": 24,
+    "confidence": 0.55,
+    "reasoning": "The DEX price of 282.77 is slightly above the Chainlink NAV of 282.38752617, indicating a small premium that may mean-revert. With no other directional catalysts provided, I favor a modest DOWN call toward NAV.",
+    "signature": "0x6f63faceca0e490291dfe7ccc8f57cc640315755682cec0ab98a00ecff270c5f0e4cf4602d831509ad1a7652ed06b89c6d5d1e0b1eea2dd608a95434716e1ba51c",
+    "resolution": {
       "status": "OPEN"
     }
   }
