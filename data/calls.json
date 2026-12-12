@@ -228,7 +228,15 @@
     "reasoning": "The DEX price of 280.8 trades at a slight discount to the Chainlink NAV of 281.00741328, suggesting modest upward pressure toward fair value. With 24h DEX volume of 10973459.04 providing reasonable liquidity, a mean-reversion drift higher is the base case.",
     "signature": "0xad09f846d4c345ff024740ff2ca23c723a2a89d3b29113c6fdf8403a86d443614dd7eb87c02877157f4f790287f030005000554b62943a248f9104c69e6a927a1b",
     "resolution": {
-      "status": "OPEN"
+      "status": "INCORRECT",
+      "resolutionNav": 269.6966693,
+      "resolutionAt": "2026-12-11T10:17:55.000Z",
+      "evidence": {
+        "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+        "roundId": "36893488147419104414",
+        "updatedAt": 1796984275,
+        "basescanUrl": "https://basescan.org/address/0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2#readContract"
+      }
     }
   },
   {
@@ -244,7 +252,15 @@
     "reasoning": "The DEX price of 132.99 sits marginally above the Chainlink NAV of 132.96148679 (about a 0.02% premium), with no other directional signals supplied beyond 24h volume of 39450247.52. Such a thin premium implies mild mean-reversion pressure toward NAV, but the edge is too small for high conviction.",
     "signature": "0xe73aff712bc5db988c930359f7d8ded9f3cfdadc20fc2e24827f08d21a20a64b6056ba7445e0f12a7265c44c04c5ae39f47336550c92187e925dabfb7799ea671c",
     "resolution": {
-      "status": "OPEN"
+      "status": "CORRECT",
+      "resolutionNav": 124.20177711,
+      "resolutionAt": "2026-12-11T09:16:46.000Z",
+      "evidence": {
+        "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+        "roundId": "36893488147419105711",
+        "updatedAt": 1796980606,
+        "basescanUrl": "https://basescan.org/address/0x04689a41629776563E6822F76f2e57D148d28513#readContract"
+      }
     }
   },
   {
@@ -275,6 +291,54 @@
     "confidence": 0.55,
     "reasoning": "The DEX price of 639.33 trades below the Chainlink NAV of 640.54093374, a modest discount of roughly 1.2 points, which typically creates a mild upward pull toward fair value. With DEX 24h volume of 14591248.39 providing reasonable liquidity for convergence, the bias is toward a small upward re-rating.",
     "signature": "0x5a1dc3c038bfb9df643ed15c43ebde6da9aa90f51ffd5f3bedd94f6c50282c1c07ca35500de212186dc58517a0801113603e82c30b2a29a09cd12bfee55267231b",
+    "resolution": {
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "NVDAc-20261212",
+    "ticker": "NVDAc",
+    "tokenAddress": "0xb20000000000000000000078ee7ce2fE4908108C",
+    "feedAddress": "0x04689a41629776563E6822F76f2e57D148d28513",
+    "direction": "UP",
+    "issuedAt": "2026-12-12T08:54:40.684Z",
+    "navAtIssue": 127.97880785,
+    "horizonHours": 24,
+    "confidence": 0.58,
+    "reasoning": "The DEX price of 127.62 sits slightly below the Chainlink NAV of 127.97880785, implying a roughly 0.28% discount that should tend to converge toward fair value. With 24h DEX volume of 29817694.94 providing ample liquidity for arbitrage, the token is more likely to drift up toward NAV over the next 24 hours.",
+    "signature": "0x6e7b493c4bfbd409dbce9610737fe99cdecaedf0461be27b377e52b6d6b2118c7680755255d566d19742ba0642ccb0382a843fa938629108c7dfc3d7080ef5201b",
+    "resolution": {
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "AAPLc-20261212",
+    "ticker": "AAPLc",
+    "tokenAddress": "0xb200000000000000000000C2e324d24d7eEcd1fb",
+    "feedAddress": "0x787f13dEa48Db0897CbCDD985de77809D837F988",
+    "direction": "DOWN",
+    "issuedAt": "2026-12-12T08:58:22.868Z",
+    "navAtIssue": 339.64321883,
+    "horizonHours": 24,
+    "confidence": 0.55,
+    "reasoning": "The DEX price of 340.14 sits slightly above the Chainlink NAV of 339.64321883, indicating a modest premium to net asset value. With no other directional catalysts provided, that premium modestly favors mean reversion toward NAV over the next 24 hours.",
+    "signature": "0x8990096c7ed6348eaf275aabcd3893cdf9f935b199a07b1a8ce73009d0bd778777cb09a020ea9042eb1e4b1b5c010f387fe9dd52d2adc4029c9b4481157f79fe1c",
+    "resolution": {
+      "status": "OPEN"
+    }
+  },
+  {
+    "id": "GOOGLc-20261212",
+    "ticker": "GOOGLc",
+    "tokenAddress": "0xb2000000000000000000002D0BA3164cc74f58B7",
+    "feedAddress": "0x5bF49E0ffA937CE2FfF033c739aD7C634c4D34F2",
+    "direction": "DOWN",
+    "issuedAt": "2026-12-12T08:58:22.868Z",
+    "navAtIssue": 269.58662782,
+    "horizonHours": 24,
+    "confidence": 0.58,
+    "reasoning": "The DEX price of 271.38 sits above the Chainlink NAV of 269.58662782, implying a premium of roughly 0.67% that is likely to mean-revert toward fair value over 24 hours. With 24h DEX volume of 8949368.29 providing moderate liquidity but no strong momentum signal, the overvaluation biases the call downward.",
+    "signature": "0x5c3aefd2be07cd4365a292b12e64039e4e332d72a4f2731bd79a53db59dab1226978a3f8cb8fca8be96cc1c262d847dc6b8df462e81705ddaf3107cacd0750651c",
     "resolution": {
       "status": "OPEN"
     }
